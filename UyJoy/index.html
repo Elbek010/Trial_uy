@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UyJoy — uy-joy ijarasi va ko'chmas mulk demo marketplace platformasi">
+  <title>UyJoy — Orzuingizdagi uyni toping</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <header class="site-header" data-header data-base="."><div class="container header-inner"></div></header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">O‘zbekistondagi zamonaviy ijara bozori</span>
+          <h1>Orzuingizdagi uyni <span>UyJoy bilan toping.</span></h1>
+          <p class="hero-copy">Tasdiqlangan eʼlonlar, qulay filtrlar va ishonchli demo ijara jarayonlari — barchasi bir joyda.</p>
+          <form class="search-panel" id="hero-search">
+            <input name="query" type="search" placeholder="Manzil yoki uy nomi" aria-label="Qidiruv">
+            <select name="city" aria-label="Shahar"><option value="">Barcha shaharlar</option><option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Andijon</option><option>Farg‘ona</option><option>Namangan</option></select>
+            <select name="rooms" aria-label="Xonalar soni"><option value="">Xonalar</option><option value="1">1 xona</option><option value="2">2 xona</option><option value="3">3 xona</option><option value="4">4+ xona</option></select>
+            <button class="btn btn-primary" type="submit">Qidirish</button>
+          </form>
+          <div class="stats">
+            <div class="stat"><strong data-stat-properties>0+</strong><span>Eʼlonlar (demo)</span></div>
+            <div class="stat"><strong>1.2K+</strong><span>Foydalanuvchilar</span></div>
+            <div class="stat"><strong>7</strong><span>Hududlar</span></div>
+            <div class="stat"><strong>84%</strong><span>Demo muvaffaqiyat</span></div>
+          </div>
+        </div>
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=88" alt="Zamonaviy uy" fetchpriority="high"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Tavsiya etiladi</span><h2>Mashhur eʼlonlar</h2></div><a class="btn btn-outline" href="./pages/search.html">Barchasini ko‘rish</a></div>
+        <div class="grid-3" id="featured-properties"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--card)">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Alohida tanlov</span><h2>Premium eʼlonlar</h2></div></div>
+        <div class="grid-3" id="premium-properties"></div>
+      </div>
+    </section>
+
+    <section class="section" id="regions">
+      <div class="container">
+        <div class="section-heading"><div><span class="eyebrow">Mashhur hududlar</span><h2>Oʻzbekiston boʻylab toping</h2></div></div>
+        <div class="grid-4" id="region-grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="./index.html"><span class="brand-mark">U</span><span>UyJoy</span></a><p class="muted">Uy-joy qidirish va demo ijara boshqaruvi uchun zamonaviy platforma.</p></div>
+      <div><h4>Platforma</h4><a href="./pages/search.html">Uy topish</a><a href="./pages/add-property.html">Eʼlon berish</a><a href="./pages/dashboard.html">Dashboard</a></div>
+      <div><h4>Foydali</h4><a href="./pages/favorites.html">Sevimlilar</a><a href="./pages/rental-requests.html">Soʻrovlar</a><a href="./pages/subscriptions.html">Obunalar</a></div>
+      <div><h4>Aloqa</h4><a href="tel:+998901234567">+998 90 123 45 67</a><a href="mailto:info@uyjoy.uz">info@uyjoy.uz</a><span class="muted">Toshkent, Oʻzbekiston</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 UyJoy. Barcha huquqlar himoyalangan.</span><span>Demo platforma · Maxfiylik · Foydalanish shartlari</span></div>
+  </footer>
+  <script type="module">
+    import { applyTheme } from './js/theme.js';
+    import { renderHeader } from './js/navigation.js';
+    import { seedData } from './js/data.js';
+    import { propertyCard, bindFavoriteButtons } from './js/properties.js';
+    applyTheme(); renderHeader();
+    const properties = seedData();
+    document.querySelector('[data-stat-properties]').textContent = `${properties.length * 124}+`;
+    const featured = document.querySelector('#featured-properties');
+    featured.innerHTML = properties.filter(p => p.status === 'active').slice(0, 3).map(propertyCard).join('');
+    bindFavoriteButtons(featured);
+    const premium = document.querySelector('#premium-properties');
+    premium.innerHTML = properties.filter(p => p.premium).slice(0, 3).map(propertyCard).join('');
+    bindFavoriteButtons(premium);
+    const regions = [
+      ['Toshkent', 1240, 'https://images.unsplash.com/photo-1549144511-f099e773c147?auto=format&fit=crop&w=700&q=82'],
+      ['Samarqand', 310, 'https://images.unsplash.com/photo-1599901780850-1d6f4dcfc0e8?auto=format&fit=crop&w=700&q=82'],
+      ['Buxoro', 240, 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=700&q=82'],
+      ['Andijon', 180, 'https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=700&q=82']
+    ];
+    document.querySelector('#region-grid').innerHTML = regions.map(([name,count,image]) => `<a class="region-card" href="./pages/search.html?city=${encodeURIComponent(name)}"><img src="${image}" alt="${name}" loading="lazy"><div><h3>${name}</h3><p>${count} demo eʼlon</p></div></a>`).join('');
+    document.querySelector('#hero-search').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const params = new URLSearchParams({ query:data.get('query') || '', city:data.get('city') || '', rooms:data.get('rooms') || '' });
+      window.location.href = `./pages/search.html?${params}`;
+    });
+  </script>
+</body>
+</html>

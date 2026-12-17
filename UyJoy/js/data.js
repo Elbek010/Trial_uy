@@ -1,0 +1,16 @@
+import { CONFIG } from './config.js';
+import { getProperties, setProperties } from './storage.js';
+
+const demoProperties = [
+  {id:'p1',title:'Zamonaviy kvartira Chilonzorda',city:'Toshkent',district:'Chilonzor',address:'Chilonzor 19-kvartal',price:4200000,rooms:3,bathrooms:2,area:78,type:'Kvartira',furnished:true,wifi:true,parking:true,premium:true,verified:true,status:'active',bedrooms:3,lat:41.2856,lng:69.2034,description:'Yorug‘, tinch hududda zamonaviy taʼmirlangan kvartira. Metro, maktab va doʻkonlarga yaqin.',images:['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=85']},
+  {id:'p2',title:'Premium uylangan shahar manzili',city:'Toshkent',district:'Yakkasaroy',address:'Bobur ko‘chasi',price:6800000,rooms:4,bathrooms:3,area:145,type:'Uylangan kvartira',furnished:true,wifi:true,parking:true,premium:true,verified:true,status:'active',bedrooms:4,lat:41.2967,lng:69.2457,description:'Shahar markaziga yaqin, keng xonalari va hashamatli dizayni bor premium uy.',images:['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85']},
+  {id:'p3',title:'Qulay oilaviy kvartira',city:'Samarqand',district:'Qushbegi',address:'Ibn Sino ko‘chasi',price:2600000,rooms:2,bathrooms:1,area:58,type:'Kvartira',furnished:false,wifi:true,parking:true,premium:false,verified:true,status:'active',bedrooms:2,lat:39.6542,lng:66.9597,description:'Oilaviy yashash uchun qulay, jim va toza hududdagi ikki xonali kvartira.',images:['https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=1000&q=85']},
+  {id:'p4',title:'Loft uslubidagi kvartira',city:'Toshkent',district:'Mirzo Ulug‘bek',address:'Buyuk Ipak Yo‘li',price:3900000,rooms:2,bathrooms:1,area:72,type:'Loft',furnished:true,wifi:true,parking:false,premium:false,verified:false,status:'pending',bedrooms:1,lat:41.3338,lng:69.3256,description:'Zamonaviy loft uslubidagi, yorug‘ va dizaynli xonadon.',images:['https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=85']},
+  {id:'p5',title:'Bog‘li zamonaviy uy',city:'Andijon',district:'Andijon shahar',address:'Boboqushbek ko‘chasi',price:5200000,rooms:5,bathrooms:3,area:210,type:'Uy',furnished:true,wifi:true,parking:true,premium:true,verified:true,status:'active',bedrooms:4,lat:40.7821,lng:72.3442,description:'Shinam bog‘li uy, avtomobil turar joyi va katta yashash xonasi mavjud.',images:['https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=85']},
+  {id:'p6',title:'Markaziy studiya kvartira',city:'Buxoro',district:'Markaz',address:'Navoiy ko‘chasi',price:1800000,rooms:1,bathrooms:1,area:38,type:'Studiya',furnished:true,wifi:true,parking:false,premium:false,verified:true,status:'active',bedrooms:1,lat:39.7675,lng:64.4231,description:'Markazga yaqin ixcham studiya: talaba va sayyohlar uchun qulay.',images:['https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=85']}
+];
+
+export function seedData() {
+  if (!getProperties()) setProperties(demoProperties);
+  return getProperties() || demoProperties;
+}
